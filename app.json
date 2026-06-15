@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "AI Personal Stylist",
+    "slug": "ai-personal-stylist",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#9C27B0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.midrocket.ai-personal-stylist",
+      "buildNumber": "1.0.0"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#9C27B0"
+      },
+      "package": "com.midrocket.aipersonalstylist"
+    },
+    "plugins": [
+      [
+        "expo-admob",
+        {
+          "adUnitId": {
+            "ios": "ca-app-pub-xxxxxxxx~yyyyyyyyyy",
+            "android": "ca-app-pub-xxxxxxxx~yyyyyyyyyy"
+          }
+        }
+      ],
+      "expo-image-picker"
+    ]
+  }
+}
