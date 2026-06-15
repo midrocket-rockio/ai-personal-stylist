@@ -1,141 +1,97 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import type { Outfit } from '@/types';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Outfit } from '../types';
 
 interface OutfitCardProps {
   outfit: Outfit;
-  onPress: (outfit: Outfit) => void;
+  onPress?: () => void;
 }
 
-const OCCASION_ICONS: Record<string, string> = {
-  casual: '☀️', work: '💼', formal: '👔', date: '💕',
-  sport: '🏃', party: '🎉', travel: '✈️', beach: '🏖️', business: '📊',
-};
-
-export default function OutfitCard({ outfit, onPress }: OutfitCardProps) {
-  const occasionIcon = OCCASION_ICONS[outfit.occasion] || '👕';
-
+export const OutfitCard: React.FC<OutfitCardProps> = ({ outfit, onPress }) => {
   return (
-    <TouchableOpacity style={styles.card} onPress={() => onPress(outfit)} activeOpacity={0.7}>
-      <View style={styles.topRow}>
-        <Text style={styles.occasionIcon}>{occasionIcon}</Text>
-        <View style={styles.info}>
-          <Text style={styles.title}>{outfit.name}</Text>
-          <Text style={styles.meta}>
-            {outfit.occasion} · {outfit.season}
-          </Text>
-        </View>
-        <TouchableOpacity
-          style={[styles.favBtn, !outfit.isFavorite && styles.favBtnInactive]}
-          onPress={(e) => { e.stopPropagation(); onPress(outfit); }}
-        >
-          <Text style={styles.favText}>{outfit.isFavorite ? '❤️' : '🤍'}</Text>
-        </TouchableOpacity>
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
+      <View style={styles.imagePlaceholder}>
+        <Text style={styles.emoji}>{outfit.emoji || '👔'}</Text>
       </View>
-
-      <View style={styles.itemsRow}>
-        {outfit.items.map((item, i) => (
-          <View key={i} style={styles.itemBadge}>
-            <Text style={styles.itemText}>{item.name}</Text>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.aiBadge}>
-        <Text style={styles.aiText}>🤖 AI Generated</Text>
-        <Text style={styles.confidence}>{Math.round(outfit.aiConfidence * 100)}% match</Text>
-      </View>
-
-      {outfit.weatherTemp && (
-        <Text style={styles.weatherText}>
-          🌡️ {outfit.weatherTemp}°C · {outfit.weatherCondition}
+      <View style={styles.content}>
+        <Text style={styles.title}>{outfit.name}</Text>
+        <Text style={styles.description} numberOfLines={2}>
+          {outfit.description || 'No description'}
         </Text>
-      )}
+        <View style={styles.tags}>
+          {outfit.season && (
+            <View style={[styles.tag, styles.tagSeason]}>
+              <Text style={styles.tagText}>{outfit.season}</Text>
+            </View>
+          )}
+          {outfit.occasion && (
+            <View style={[styles.tag, styles.tagOccasion]}>
+              <Text style={styles.tagText}>{outfit.occasion}</Text>
+            </View>
+          )}
+          {outfit.color && (
+            <View style={[styles.tag, styles.tagColor]}>
+              <Text style={styles.tagText}>{outfit.color}</Text>
+            </View>
+          )}
+        </View>
+      </View>
     </TouchableOpacity>
   );
-}
+};
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 16,
-    padding: 16,
-    marginHorizontal: 16,
-    marginVertical: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    backgroundColor: '#1e1e2e',
+    borderRadius: 12,
+    marginBottom: 12,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#2a2a3e',
   },
-  topRow: {
-    flexDirection: 'row',
+  imagePlaceholder: {
+    height: 120,
+    backgroundColor: '#2a2a3e',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 12,
   },
-  occasionIcon: {
-    fontSize: 28,
+  emoji: {
+    fontSize: 48,
   },
-  info: {
-    flex: 1,
+  content: {
+    padding: 12,
   },
   title: {
+    color: '#ffffff',
     fontSize: 16,
-    fontWeight: '700',
-    color: '#1a1a1a',
-  },
-  meta: {
-    fontSize: 12,
-    color: '#888',
-    marginTop: 2,
-  },
-  favBtn: {
-    padding: 4,
-  },
-  favBtnInactive: {
-    opacity: 0.5,
-  },
-  favText: {
-    fontSize: 20,
-  },
-  itemsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-    marginTop: 12,
-  },
-  itemBadge: {
-    backgroundColor: '#F3E5F5',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  itemText: {
-    fontSize: 11,
-    color: '#7B1FA2',
-    fontWeight: '500',
-  },
-  aiBadge: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 10,
-    paddingTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
-  },
-  aiText: {
-    fontSize: 12,
-    color: '#9C27B0',
     fontWeight: '600',
+    marginBottom: 4,
   },
-  confidence: {
-    fontSize: 12,
-    color: '#4CAF50',
-    fontWeight: '700',
+  description: {
+    color: '#888',
+    fontSize: 13,
+    marginBottom: 8,
   },
-  weatherText: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 6,
+  tags: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  tag: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  tagSeason: {
+    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+  },
+  tagOccasion: {
+    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+  },
+  tagColor: {
+    backgroundColor: 'rgba(236, 72, 153, 0.2)',
+  },
+  tagText: {
+    color: '#ccc',
+    fontSize: 11,
   },
 });
